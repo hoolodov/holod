@@ -418,7 +418,7 @@
   .cal-view-switch button.active{background:var(--card); color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,0.15);}
 
   .cal-nav{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px; gap:8px;}
-  .cal-nav .month-label{font-size:17px; font-weight:600; flex:1; text-align:center;}
+  .cal-nav .month-label{font-size:20px; font-weight:700; letter-spacing:-0.01em; flex:1; text-align:center;}
   .cal-nav button.navbtn{background:var(--fill); border:none; width:30px; height:30px; border-radius:50%; cursor:pointer; color:var(--text); font-size:15px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
   .cal-nav button.today-btn, button.today-btn{background:var(--fill); border:none; border-radius:100px; padding:0 12px; height:30px; font-size:13px; font-weight:600; color:var(--blue); cursor:pointer; flex-shrink:0;}
 
@@ -426,17 +426,22 @@
   .cal-grid.animate{animation:calSlide .28s ease;}
   @keyframes calSlide{ from{opacity:0; transform:translateX(var(--dir,10px));} to{opacity:1; transform:translateX(0);} }
   .cal-dow{text-align:center; font-size:11px; font-weight:600; color:var(--text-tertiary); padding-bottom:6px; text-transform:uppercase; letter-spacing:.02em;}
-  .cal-day{min-height:60px; border-radius:10px; padding:4px 3px; cursor:pointer; background:transparent; display:flex; flex-direction:column; gap:2px; position:relative;}
+  .cal-dow.weekend{color:var(--red);}
+  .cal-day{min-height:60px; border-radius:14px; padding:4px 3px; cursor:pointer; background:transparent; display:flex; flex-direction:column; gap:2px; position:relative;}
   .cal-day:hover{background:var(--fill);}
   .cal-day.muted{opacity:.35; cursor:default;}
   .cal-day.muted:hover{background:transparent;}
-  .cal-day.selected{box-shadow:0 0 0 2px var(--blue) inset;}
+  .cal-day.selected{background:var(--purple);}
+  .cal-day.selected .d-num{color:#fff;}
   .cal-day.drag-over{box-shadow:0 0 0 2px var(--green) inset;}
   .cal-day .d-num{font-size:12.5px; width:20px; height:20px; display:flex; align-items:center; justify-content:center; border-radius:50%;}
-  .cal-day.today .d-num{background:var(--orange); color:#fff; font-weight:700;}
+  .d-num.weekend{color:var(--red);}
+  .cal-day.today .d-num{background:transparent; border:1.5px solid var(--orange); color:var(--orange); font-weight:700;}
+  .cal-day.today.selected .d-num{border-color:#fff; color:#fff;}
   .cal-day.holiday .d-num{color:var(--red); font-weight:700;}
   .cal-day .d-chip{font-size:9px; padding:1.5px 4px; border-radius:5px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:grab;}
   .cal-day .d-more{font-size:8.5px; color:var(--text-tertiary); padding-left:2px;}
+  .cal-day.selected .d-more{color:rgba(255,255,255,0.75);}
 
   .week-list{display:flex; flex-direction:column; gap:10px;}
   .week-day-card{background:var(--card); border-radius:16px; box-shadow:var(--shadow); padding:14px 16px;}
@@ -492,15 +497,37 @@
   .year-day.empty{background:transparent; cursor:default;}
 
   /* ================= translator ================= */
-  .lang-row{
-    display:flex; align-items:center; gap:10px;
+  .tr-hero-card{
+    background:var(--card);
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow);
+    padding:20px;
     margin-bottom:14px;
   }
-  .lang-row select{flex:1; text-align:center; font-weight:600;}
+  .tr-hero-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:16px;}
+  .tr-hero-head h2{font-size:22px; font-weight:700; letter-spacing:-0.01em;}
+  .tr-gear-btn{background:var(--fill); border:none; width:34px; height:34px; border-radius:50%; font-size:15px; cursor:pointer;}
+
+  .tr-settings-panel{background:var(--fill); border-radius:14px; padding:14px; margin-bottom:16px;}
+
+  .tr-lang-pills{display:flex; align-items:center; gap:8px; margin-bottom:14px;}
+  .tr-pill-select{
+    flex:1;
+    min-width:0;
+    background:var(--fill);
+    border:none;
+    border-radius:100px;
+    padding:10px 12px;
+    font-size:13px;
+    font-weight:600;
+    text-align:center;
+    text-align-last:center;
+    color:var(--text);
+  }
   .swap-btn{
     background:var(--fill);
     border:none;
-    width:38px; height:38px;
+    width:36px; height:36px;
     border-radius:50%;
     color:var(--cyan);
     font-size:16px;
@@ -510,34 +537,39 @@
   }
   .swap-btn:active{transform:rotate(180deg);}
 
-  .tr-textarea{
+  .tr-io-block{background:var(--fill); border-radius:16px; overflow:hidden;}
+  .tr-io-textarea{
     width:100%;
-    min-height:120px;
-    background:var(--fill);
+    min-height:90px;
+    background:transparent;
     border:none;
-    border-radius:var(--radius-sm);
     color:var(--text);
     font-size:16px;
-    padding:14px;
+    padding:14px 16px;
     resize:vertical;
     line-height:1.4;
+    display:block;
   }
-  .tr-textarea::placeholder{color:var(--text-tertiary);}
-  .tr-textarea:focus{outline:2px solid var(--cyan); outline-offset:1px;}
-  .tr-textarea[readonly]{background:transparent; padding:0; min-height:auto;}
+  .tr-io-textarea::placeholder{color:var(--text-tertiary);}
+  .tr-io-textarea:focus{outline:none;}
+  .tr-io-divider{height:1px; background:var(--separator); margin:0 16px;}
+  .tr-output-wrap{min-height:70px; padding:14px 16px; position:relative;}
+  .tr-output-wrap .hint{padding:2px 0;}
 
-  .tr-charcount{
-    display:flex; justify-content:space-between; align-items:center;
-    margin-top:8px;
-    font-size:12px;
-    color:var(--text-tertiary);
-  }
+  .tr-util-row{display:flex; align-items:center; gap:8px; margin-top:10px; font-size:12px; color:var(--text-tertiary);}
+  .tr-icon-btn{background:var(--fill); border:none; width:30px; height:30px; border-radius:50%; cursor:pointer; font-size:14px; color:var(--text); flex-shrink:0;}
+  .tr-icon-btn:disabled{opacity:.35; cursor:default;}
+  .tr-icon-btn.listening{background:var(--red); animation:trPulse 1s ease-in-out infinite;}
+  @keyframes trPulse{ 0%,100%{box-shadow:0 0 0 0 rgba(255,59,48,0.5);} 50%{box-shadow:0 0 0 8px rgba(255,59,48,0);} }
 
-  .tr-output-card{min-height:120px; position:relative;}
-  .tr-output-card .hint{padding:2px 0;}
+  .tr-action-row{display:flex; justify-content:space-around; margin-top:18px;}
+  .tr-round-btn{background:none; border:none; display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer; color:var(--text);}
+  .tr-round-icon{width:52px; height:52px; border-radius:50%; background:var(--fill); display:flex; align-items:center; justify-content:center; font-size:22px;}
+  .tr-round-label{font-size:11px; color:var(--text-secondary);}
+
   .tr-copy-btn{
     position:absolute;
-    top:14px; right:14px;
+    top:12px; right:14px;
     background:var(--fill);
     border:none;
     border-radius:100px;
@@ -548,16 +580,11 @@
     cursor:pointer;
   }
   .tr-copy-btn.copied{color:var(--green);}
-
   .tr-loading{color:var(--text-secondary); font-size:14px;}
 
-  .tr-quick-pairs{display:flex; gap:8px; overflow-x:auto; margin-bottom:10px; scrollbar-width:none; -ms-overflow-style:none;}
+  .tr-quick-pairs{display:flex; gap:8px; overflow-x:auto; margin-bottom:14px; scrollbar-width:none; -ms-overflow-style:none;}
   .tr-quick-pairs::-webkit-scrollbar{display:none;}
   .tr-pair-chip{flex:0 0 auto; background:var(--fill); border:none; border-radius:100px; padding:6px 12px; font-size:12px; font-weight:600; color:var(--text); cursor:pointer;}
-
-  .tr-io-header{display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;}
-  .tr-icon-btn{background:var(--fill); border:none; width:30px; height:30px; border-radius:50%; cursor:pointer; font-size:14px; color:var(--text);}
-  .tr-icon-btn:disabled{opacity:.35; cursor:default;}
 
   .tr-spinner{display:inline-block; width:12px; height:12px; border:2px solid var(--text-tertiary); border-top-color:var(--cyan); border-radius:50%; animation:trSpin .7s linear infinite; margin-right:6px; vertical-align:middle;}
   @keyframes trSpin{ to{transform:rotate(360deg);} }
@@ -571,6 +598,24 @@
   .tr-star{background:none; border:none; font-size:16px; cursor:pointer; color:var(--text-tertiary); flex-shrink:0;}
   .tr-star.active{color:var(--orange);}
   .tr-clear-hist{font-size:12px; color:var(--cyan); cursor:pointer; font-weight:600;}
+
+  .tr-camera-modal{
+    position:fixed; inset:0; z-index:200;
+    background:#000;
+    display:flex; flex-direction:column;
+  }
+  .tr-camera-modal video{flex:1; width:100%; object-fit:cover; background:#000;}
+  .tr-camera-controls{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px 24px calc(20px + env(safe-area-inset-bottom));
+    background:rgba(0,0,0,0.85);
+  }
+  .tr-camera-controls .today-btn{background:rgba(255,255,255,0.15); color:#fff;}
+  .tr-capture-btn{
+    width:64px; height:64px; border-radius:50%;
+    background:#fff; border:4px solid rgba(255,255,255,0.4);
+    cursor:pointer;
+  }
 
   /* ---------- lists (notes / tasks) ---------- */
   .notes-grid{
@@ -989,63 +1034,90 @@
       <svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg>
       Разделы
     </button>
-    <div class="section-head"><h2>Переводчик</h2></div>
+
+    <div class="tr-hero-card">
+      <div class="tr-hero-head">
+        <h2>Переводчик</h2>
+        <button class="tr-gear-btn" onclick="toggleTrSettings()" aria-label="Настройки">⚙️</button>
+      </div>
+
+      <div class="tr-settings-panel" id="trSettingsPanel" style="display:none;">
+        <div class="dt-label" style="margin-bottom:8px;">Скорость озвучки: <span id="trRateValue">1.0×</span></div>
+        <input type="range" id="trRateSlider" min="0.5" max="1.5" step="0.1" value="1" oninput="onRateChange()" style="width:100%;" />
+      </div>
+
+      <div class="tr-lang-pills">
+        <select id="trFrom" class="tr-pill-select" onchange="onLangChange()">
+          <option value="auto">🌐 Определить язык</option>
+          <option value="ru">🇷🇺 Русский</option>
+          <option value="en">🇬🇧 Английский</option>
+          <option value="es">🇪🇸 Испанский</option>
+          <option value="fr">🇫🇷 Французский</option>
+          <option value="de">🇩🇪 Немецкий</option>
+          <option value="it">🇮🇹 Итальянский</option>
+          <option value="pt">🇵🇹 Португальский</option>
+          <option value="zh">🇨🇳 Китайский</option>
+          <option value="ja">🇯🇵 Японский</option>
+          <option value="ko">🇰🇷 Корейский</option>
+          <option value="tr">🇹🇷 Турецкий</option>
+          <option value="ar">🇸🇦 Арабский</option>
+          <option value="uk">🇺🇦 Украинский</option>
+          <option value="pl">🇵🇱 Польский</option>
+        </select>
+        <button class="swap-btn" onclick="swapLangs()" aria-label="Поменять языки местами">⇄</button>
+        <select id="trTo" class="tr-pill-select" onchange="onLangChange()">
+          <option value="en">🇬🇧 Английский</option>
+          <option value="ru">🇷🇺 Русский</option>
+          <option value="es">🇪🇸 Испанский</option>
+          <option value="fr">🇫🇷 Французский</option>
+          <option value="de">🇩🇪 Немецкий</option>
+          <option value="it">🇮🇹 Итальянский</option>
+          <option value="pt">🇵🇹 Португальский</option>
+          <option value="zh">🇨🇳 Китайский</option>
+          <option value="ja">🇯🇵 Японский</option>
+          <option value="ko">🇰🇷 Корейский</option>
+          <option value="tr">🇹🇷 Турецкий</option>
+          <option value="ar">🇸🇦 Арабский</option>
+          <option value="uk">🇺🇦 Украинский</option>
+          <option value="pl">🇵🇱 Польский</option>
+        </select>
+      </div>
+
+      <div class="tr-io-block">
+        <textarea class="tr-io-textarea" id="trInput" placeholder="Введите текст для перевода..." oninput="onTrInput()" maxlength="480"></textarea>
+        <div class="tr-io-divider"></div>
+        <div class="tr-output-wrap" id="trOutputCard">
+          <div class="hint" id="trOutput">Перевод появится здесь.</div>
+        </div>
+      </div>
+
+      <div class="tr-util-row">
+        <span id="trCharCount">0 / 480</span>
+        <button class="tr-icon-btn" onclick="pasteFromClipboard()" aria-label="Вставить из буфера">📋</button>
+        <button class="tr-icon-btn" id="trSpeakInBtn" onclick="speakInput()" aria-label="Озвучить ввод">🔊</button>
+        <button class="tr-icon-btn" id="trSpeakOutBtn" onclick="speakOutput()" aria-label="Озвучить перевод" style="display:none;">🔊</button>
+        <span style="flex:1;"></span>
+        <span id="trClear" style="cursor:pointer; color:var(--cyan); font-weight:600; font-size:12px;" onclick="clearTranslator()">Очистить</span>
+      </div>
+
+      <div class="tr-action-row">
+        <button class="tr-round-btn" id="trMicBtn" onclick="startVoiceInput()">
+          <span class="tr-round-icon">🎤</span>
+          <span class="tr-round-label">Микрофон</span>
+        </button>
+        <button class="tr-round-btn" onclick="openCameraScan()">
+          <span class="tr-round-icon">📷</span>
+          <span class="tr-round-label">Скан</span>
+        </button>
+        <button class="tr-round-btn" onclick="triggerPhotoUpload()">
+          <span class="tr-round-icon">🖼️</span>
+          <span class="tr-round-label">Фото</span>
+        </button>
+      </div>
+      <input type="file" id="trPhotoInput" accept="image/*" style="display:none;" onchange="onPhotoSelected(event)" />
+    </div>
 
     <div class="tr-quick-pairs" id="trQuickPairs"></div>
-
-    <div class="lang-row">
-      <select id="trFrom" onchange="onLangChange()">
-        <option value="auto">🌐 Определить язык</option>
-        <option value="ru">🇷🇺 Русский</option>
-        <option value="en">🇬🇧 Английский</option>
-        <option value="es">🇪🇸 Испанский</option>
-        <option value="fr">🇫🇷 Французский</option>
-        <option value="de">🇩🇪 Немецкий</option>
-        <option value="it">🇮🇹 Итальянский</option>
-        <option value="pt">🇵🇹 Португальский</option>
-        <option value="zh">🇨🇳 Китайский</option>
-        <option value="ja">🇯🇵 Японский</option>
-        <option value="ko">🇰🇷 Корейский</option>
-        <option value="tr">🇹🇷 Турецкий</option>
-        <option value="ar">🇸🇦 Арабский</option>
-        <option value="uk">🇺🇦 Украинский</option>
-        <option value="pl">🇵🇱 Польский</option>
-      </select>
-      <button class="swap-btn" onclick="swapLangs()" aria-label="Поменять языки местами">⇄</button>
-      <select id="trTo" onchange="onLangChange()">
-        <option value="en">🇬🇧 Английский</option>
-        <option value="ru">🇷🇺 Русский</option>
-        <option value="es">🇪🇸 Испанский</option>
-        <option value="fr">🇫🇷 Французский</option>
-        <option value="de">🇩🇪 Немецкий</option>
-        <option value="it">🇮🇹 Итальянский</option>
-        <option value="pt">🇵🇹 Португальский</option>
-        <option value="zh">🇨🇳 Китайский</option>
-        <option value="ja">🇯🇵 Японский</option>
-        <option value="ko">🇰🇷 Корейский</option>
-        <option value="tr">🇹🇷 Турецкий</option>
-        <option value="ar">🇸🇦 Арабский</option>
-        <option value="uk">🇺🇦 Украинский</option>
-        <option value="pl">🇵🇱 Польский</option>
-      </select>
-    </div>
-
-    <div class="card">
-      <div class="tr-io-header">
-        <button class="tr-icon-btn" onclick="pasteFromClipboard()" aria-label="Вставить из буфера">📋</button>
-        <button class="tr-icon-btn" id="trSpeakInBtn" onclick="speakInput()" aria-label="Озвучить">🔊</button>
-      </div>
-      <textarea class="tr-textarea" id="trInput" placeholder="Введите текст для перевода..." oninput="onTrInput()" maxlength="480"></textarea>
-      <div class="tr-charcount"><span id="trCharCount">0 / 480</span><span id="trClear" style="cursor:pointer; color:var(--cyan); font-weight:600;" onclick="clearTranslator()">Очистить</span></div>
-    </div>
-
-    <div class="card tr-output-card" id="trOutputCard">
-      <div class="tr-io-header">
-        <span></span>
-        <button class="tr-icon-btn" id="trSpeakOutBtn" onclick="speakOutput()" aria-label="Озвучить перевод" style="display:none;">🔊</button>
-      </div>
-      <div class="hint" id="trOutput">Перевод появится здесь.</div>
-    </div>
 
     <div class="tr-hist-tabs">
       <button class="filter-chip active" data-tab="history" onclick="setTrTab('history')">История</button>
@@ -1057,6 +1129,17 @@
       <div class="empty-state">Пока нет переводов.</div>
     </div>
   </section>
+
+  <!-- TRANSLATOR CAMERA MODAL -->
+  <div class="tr-camera-modal" id="trCameraModal" style="display:none;">
+    <video id="trCameraVideo" autoplay playsinline muted></video>
+    <canvas id="trCameraCanvas" style="display:none;"></canvas>
+    <div class="tr-camera-controls">
+      <button class="today-btn" onclick="closeCameraScan()">Отмена</button>
+      <button class="tr-capture-btn" onclick="captureCameraFrame()" aria-label="Снять"></button>
+      <span style="width:76px;"></span>
+    </div>
+  </div>
 
 </main>
 
@@ -1460,9 +1543,9 @@ function renderCalendar(dir){
 
   const grid = document.getElementById('calGrid');
   grid.innerHTML = '';
-  ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach(d=>{
+  ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].forEach((d, i)=>{
     const el = document.createElement('div');
-    el.className = 'cal-dow';
+    el.className = 'cal-dow' + (i>=5 ? ' weekend' : '');
     el.textContent = d;
     grid.appendChild(el);
   });
@@ -1493,11 +1576,12 @@ function renderCalendar(dir){
     if(key===selectedDayKey) cls += ' selected';
     el.className = cls;
     const heat = heatColor(evs.length);
-    if(heat) el.style.background = heat;
+    if(key===selectedDayKey){ /* selection handled purely by CSS .selected background */ }
+    else if(heat) el.style.background = heat;
     else if(isWeekend(dow)) el.style.background = 'rgba(255,149,0,0.06)';
     let chipsHtml = evs.slice(0,2).map(ev=>`<span class="d-chip" draggable="true" ondragstart="onChipDragStart(event, ${ev.id})" style="background:${CATEGORY_COLOR[ev.category]}">${ev.allDay ? '' : (ev.time ? ev.time+' ' : '')}${escapeHtml(ev.title)}</span>`).join('');
     if(evs.length>2) chipsHtml += `<span class="d-more">+${evs.length-2} ещё</span>`;
-    el.innerHTML = `<span class="d-num">${d}</span>${chipsHtml}`;
+    el.innerHTML = `<span class="d-num${isWeekend(dow) ? ' weekend' : ''}">${d}</span>${chipsHtml}`;
     el.onclick = ()=>openDayPanel(year, month, d, key);
     el.ondragover = (e)=>{ e.preventDefault(); el.classList.add('drag-over'); };
     el.ondragleave = ()=>{ el.classList.remove('drag-over'); };
@@ -2276,8 +2360,119 @@ function speakText(text, langCode){
   if(!text || !('speechSynthesis' in window)) return;
   const u = new SpeechSynthesisUtterance(text);
   u.lang = SPEECH_LANG[langCode] || 'en-US';
+  u.rate = trSpeechRate;
   window.speechSynthesis.cancel();
   window.speechSynthesis.speak(u);
+}
+
+/* ---- settings panel ---- */
+let trSpeechRate = 1;
+function toggleTrSettings(){
+  const panel = document.getElementById('trSettingsPanel');
+  panel.style.display = panel.style.display==='none' ? 'block' : 'none';
+}
+function onRateChange(){
+  trSpeechRate = parseFloat(document.getElementById('trRateSlider').value);
+  document.getElementById('trRateValue').textContent = trSpeechRate.toFixed(1) + '×';
+}
+
+/* ---- voice input ---- */
+function startVoiceInput(){
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const micBtn = document.getElementById('trMicBtn');
+  if(!SpeechRecognition){
+    const out = document.getElementById('trOutput');
+    out.textContent = 'Голосовой ввод не поддерживается этим браузером.';
+    out.className = 'err';
+    return;
+  }
+  const from = document.getElementById('trFrom').value;
+  const recog = new SpeechRecognition();
+  recog.lang = from==='auto' ? 'ru-RU' : (SPEECH_LANG[from] || 'en-US');
+  recog.interimResults = false;
+  recog.maxAlternatives = 1;
+  micBtn.classList.add('listening');
+  recog.onresult = (e)=>{
+    const transcript = e.results[0][0].transcript;
+    document.getElementById('trInput').value = transcript;
+    updateCharCount();
+    runTranslate();
+  };
+  recog.onerror = ()=>{ micBtn.classList.remove('listening'); };
+  recog.onend = ()=>{ micBtn.classList.remove('listening'); };
+  try{ recog.start(); }catch(e){ micBtn.classList.remove('listening'); }
+}
+
+/* ---- camera scan ---- */
+let trCameraStream = null;
+async function openCameraScan(){
+  try{
+    trCameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode:'environment' } });
+    document.getElementById('trCameraVideo').srcObject = trCameraStream;
+    document.getElementById('trCameraModal').style.display = 'flex';
+  }catch(e){
+    const out = document.getElementById('trOutput');
+    out.textContent = 'Нет доступа к камере (' + e.message + '). Разрешите доступ в настройках браузера или используйте кнопку «Фото».';
+    out.className = 'err';
+  }
+}
+function closeCameraScan(){
+  if(trCameraStream){ trCameraStream.getTracks().forEach(t=>t.stop()); trCameraStream = null; }
+  document.getElementById('trCameraModal').style.display = 'none';
+}
+async function captureCameraFrame(){
+  const video = document.getElementById('trCameraVideo');
+  const canvas = document.getElementById('trCameraCanvas');
+  canvas.width = video.videoWidth || 640;
+  canvas.height = video.videoHeight || 480;
+  canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+  const dataUrl = canvas.toDataURL('image/png');
+  closeCameraScan();
+  await runOCR(dataUrl);
+}
+
+/* ---- photo upload ---- */
+function triggerPhotoUpload(){ document.getElementById('trPhotoInput').click(); }
+function onPhotoSelected(e){
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=> runOCR(reader.result);
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+
+/* ---- OCR (lazy-loaded Tesseract.js) ---- */
+const TESS_LANG = { ru:'rus', en:'eng', es:'spa', fr:'fra', de:'deu', it:'ita', pt:'por', zh:'chi_sim', ja:'jpn', ko:'kor', tr:'tur', ar:'ara', uk:'ukr', pl:'pol' };
+function loadTesseract(){
+  return new Promise((resolve, reject)=>{
+    if(window.Tesseract){ resolve(); return; }
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+    script.onload = ()=>resolve();
+    script.onerror = ()=>reject(new Error('не удалось загрузить библиотеку распознавания'));
+    document.head.appendChild(script);
+  });
+}
+async function runOCR(imageDataUrl){
+  const out = document.getElementById('trOutput');
+  document.getElementById('trSpeakOutBtn').style.display = 'none';
+  out.innerHTML = '<span class="tr-spinner"></span>Распознаю текст на фото...';
+  out.className = 'hint tr-loading';
+  try{
+    await loadTesseract();
+    const from = document.getElementById('trFrom').value;
+    const lang = TESS_LANG[from] || 'eng';
+    const result = await Tesseract.recognize(imageDataUrl, lang);
+    const text = (result.data.text || '').trim();
+    if(!text) throw new Error('текст на фото не найден');
+    document.getElementById('trInput').value = text;
+    updateCharCount();
+    runTranslate();
+  }catch(e){
+    out.textContent = 'Не удалось распознать текст (' + e.message + '). Если страница открыта в предпросмотре чата, скачайте файл и откройте его напрямую в браузере.';
+    out.className = 'err';
+  }
 }
 
 async function tryLingva(text, from, to, host){
